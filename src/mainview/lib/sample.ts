@@ -1,0 +1,89 @@
+import type { IExerciseData, Muscle } from "react-body-highlighter";
+
+export const groups = [
+	"Chest",
+	"Back",
+	"Traps",
+	"Legs",
+	"Calves",
+	"Abs",
+	"Biceps",
+	"Triceps",
+	"Forearms",
+	"Shoulders",
+] as const;
+export type Group = (typeof groups)[number];
+export type View = "hits" | "sets";
+export type Target = { range: string; unit: "reps" | "seconds" };
+export type Exercise = { name: string; target?: Target };
+export type ExerciseGroup = { id: string; sets: number; exercises: Exercise[] };
+
+export const weekTarget: Target = { range: "6–10", unit: "reps" };
+
+export const bodyMap: Record<Group, Muscle[]> = {
+	Chest: ["chest"],
+	Back: ["upper-back", "lower-back"],
+	Traps: ["trapezius"],
+	Legs: ["quadriceps", "hamstring", "gluteal", "adductor", "abductors"],
+	Calves: ["calves"],
+	Abs: ["abs", "obliques"],
+	Biceps: ["biceps"],
+	Triceps: ["triceps"],
+	Forearms: ["forearm"],
+	Shoulders: ["front-deltoids", "back-deltoids"],
+};
+
+const sheetHits: Record<Group, number[]> = {
+	Chest: [1, 2, 1, 1],
+	Back: [3, 2, 3, 2],
+	Traps: [1, 0, 1, 1],
+	Legs: [3, 2, 3, 0],
+	Calves: [1, 1, 1, 1],
+	Abs: [2, 1, 1, 2],
+	Biceps: [2, 1, 2, 3],
+	Triceps: [1, 3.5, 1.5, 3.5],
+	Forearms: [1, 1, 0, 0],
+	Shoulders: [1, 1, 2, 1],
+};
+
+export const day1: ExerciseGroup[] = [
+	{ id: "d1-1", sets: 3, exercises: [{ name: "Pull-ups" }, { name: "Bicep curls" }] },
+	{
+		id: "d1-2",
+		sets: 3,
+		exercises: [{ name: "Bent-over barbell rows" }, { name: "Overhead dumbbell triceps extension" }],
+	},
+	{ id: "d1-3", sets: 3, exercises: [{ name: "Incline curl" }, { name: "Skull crusher" }] },
+	{ id: "d1-4", sets: 3, exercises: [{ name: "Incline fly" }, { name: "Shrugs" }] },
+	{ id: "d1-5", sets: 3, exercises: [{ name: "Leg press" }, { name: "Heel raise" }] },
+	{ id: "d1-6", sets: 3, exercises: [{ name: "Lunges" }, { name: "Lateral dumbbell raise" }] },
+	{ id: "d1-7", sets: 3, exercises: [{ name: "Back extension" }, { name: "Ab leg raise" }] },
+	{
+		id: "d1-8",
+		sets: 3,
+		exercises: [{ name: "Crunches" }, { name: "Dead hang", target: { range: "30–45", unit: "seconds" } }],
+	},
+];
+
+export function weekTotals(view: View) {
+	const factor = view === "sets" ? 3 : 1;
+	return groups.map((group) => {
+		const days = sheetHits[group].map((hits) => hits * factor);
+		return { group, days, total: days.reduce((sum, value) => sum + value, 0) };
+	});
+}
+
+function intensity(total: number) {
+	if (total <= 0) return 0;
+	if (total <= 2) return 1;
+	if (total <= 4) return 2;
+	if (total <= 6) return 3;
+	if (total <= 8) return 4;
+	return 5;
+}
+
+export function bodyMapData(rows: { group: Group; total: number }[]): IExerciseData[] {
+	return rows
+		.filter((row) => intensity(row.total) > 0)
+		.map((row) => ({ name: row.group, muscles: bodyMap[row.group], frequency: intensity(row.total) }));
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+artifacts/
+.hutch/
+.cottontail-tmp/
+.env
+screenshots/
+src/mainview/tailwind.gen.css
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

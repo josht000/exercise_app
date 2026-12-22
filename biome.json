@@ -1,0 +1,17 @@
+{
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"lineEnding": "lf",
+		"lineWidth": 120
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double",
+			"trailingCommas": "all"
+		}
+	},
+	"files": {
+		"includes": ["**", "!src/mainview/components/ui", "!src/mainview/index.css", "!src/mainview/tailwind.gen.css"]
+	}
+}

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-highlight: var(--highlight);
+	--color-highlight-foreground: var(--highlight-foreground);
+	--font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-tag: "Rubik Wet Paint", "Permanent Marker", cursive;
+	--font-marker: "Permanent Marker", cursive;
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+	--background: #0a0d12;
+	--foreground: #e8eef5;
+	--card: #121821;
+	--card-foreground: #e8eef5;
+	--popover: #1b2430;
+	--popover-foreground: #e8eef5;
+	--primary: #7dd3fc;
+	--primary-foreground: #0a0d12;
+	--secondary: #1b2430;
+	--secondary-foreground: #e8eef5;
+	--muted: #1b2430;
+	--muted-foreground: #9aa8b8;
+	--accent: #1f2b3a;
+	--accent-foreground: #e8eef5;
+	--destructive: #ff6b81;
+	--border: rgb(125 211 252 / 0.16);
+	--input: rgb(125 211 252 / 0.24);
+	--ring: #7dd3fc;
+	--highlight: #c8ff1a;
+	--highlight-foreground: #0a0d12;
+	--radius: 0.75rem;
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	html {
+		color-scheme: dark;
+	}
+
+	body {
+		@apply bg-background font-sans text-foreground antialiased;
+	}
+}
+
+.concrete {
+	background-color: #0a0d12;
+	background-image:
+		radial-gradient(ellipse at 18% 8%, rgb(125 211 252 / 0.06), transparent 46%),
+		radial-gradient(ellipse at 84% 92%, rgb(200 255 26 / 0.05), transparent 42%),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+
+.spray {
+	background-image: radial-gradient(circle, rgb(125 211 252) 1.2px, transparent 1.8px);
+	background-size: 10px 10px;
+	mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 70%);
+	-webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 70%);
+	opacity: 0.8;
+}
