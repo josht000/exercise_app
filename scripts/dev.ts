@@ -15,7 +15,7 @@ const server = Bun.serve({
 });
 console.log(`View dev server: ${server.url}`);
 
-const app = Bun.spawn(["hutch", "electrobun", "dev", "--watch"], {
+const app = Bun.spawn(["electrobun", "dev", "--watch"], {
 	cwd: root,
 	stdin: "ignore",
 	stdout: "inherit",

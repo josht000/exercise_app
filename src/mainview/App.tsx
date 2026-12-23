@@ -16,7 +16,9 @@ export function App() {
 				<header className="flex flex-wrap items-end justify-between gap-4">
 					<div>
 						<h1 className="font-tag text-5xl leading-none text-primary">Superset Planner</h1>
-						<p className="mt-2 text-sm text-muted-foreground">Style sample with your Day 1 and spreadsheet totals</p>
+						<p className="mt-2 text-sm text-muted-foreground">
+							Style sample built from your spreadsheet: Days 1–4 and weekly totals
+						</p>
 					</div>
 					<ToggleGroup
 						value={[background]}

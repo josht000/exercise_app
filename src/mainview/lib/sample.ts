@@ -43,26 +43,70 @@ const sheetHits: Record<Group, number[]> = {
 	Biceps: [2, 1, 2, 3],
 	Triceps: [1, 3.5, 1.5, 3.5],
 	Forearms: [1, 1, 0, 0],
-	Shoulders: [1, 1, 2, 1],
+	Shoulders: [1, 2, 2, 1],
 };
 
-export const day1: ExerciseGroup[] = [
-	{ id: "d1-1", sets: 3, exercises: [{ name: "Pull-ups" }, { name: "Bicep curls" }] },
-	{
-		id: "d1-2",
-		sets: 3,
-		exercises: [{ name: "Bent-over barbell rows" }, { name: "Overhead dumbbell triceps extension" }],
-	},
-	{ id: "d1-3", sets: 3, exercises: [{ name: "Incline curl" }, { name: "Skull crusher" }] },
-	{ id: "d1-4", sets: 3, exercises: [{ name: "Incline fly" }, { name: "Shrugs" }] },
-	{ id: "d1-5", sets: 3, exercises: [{ name: "Leg press" }, { name: "Heel raise" }] },
-	{ id: "d1-6", sets: 3, exercises: [{ name: "Lunges" }, { name: "Lateral dumbbell raise" }] },
-	{ id: "d1-7", sets: 3, exercises: [{ name: "Back extension" }, { name: "Ab leg raise" }] },
-	{
-		id: "d1-8",
-		sets: 3,
-		exercises: [{ name: "Crunches" }, { name: "Dead hang", target: { range: "30–45", unit: "seconds" } }],
-	},
+export const days: ExerciseGroup[][] = [
+	[
+		{ id: "d1-1", sets: 3, exercises: [{ name: "Pull-ups" }, { name: "Bicep curls" }] },
+		{
+			id: "d1-2",
+			sets: 3,
+			exercises: [{ name: "Bent-over barbell rows" }, { name: "Overhead dumbbell triceps extension" }],
+		},
+		{ id: "d1-3", sets: 3, exercises: [{ name: "Incline curl" }, { name: "Skull crusher" }] },
+		{ id: "d1-4", sets: 3, exercises: [{ name: "Incline fly" }, { name: "Shrugs" }] },
+		{ id: "d1-5", sets: 3, exercises: [{ name: "Leg press" }, { name: "Heel raise" }] },
+		{ id: "d1-6", sets: 3, exercises: [{ name: "Lunges" }, { name: "Lateral dumbbell raise" }] },
+		{ id: "d1-7", sets: 3, exercises: [{ name: "Back extension" }, { name: "Ab leg raise" }] },
+		{
+			id: "d1-8",
+			sets: 3,
+			exercises: [{ name: "Crunches" }, { name: "Dead hang", target: { range: "30–45", unit: "seconds" } }],
+		},
+	],
+	[
+		{ id: "d2-1", sets: 3, exercises: [{ name: "Incline press" }, { name: "Dumbbell tricep extension" }] },
+		{ id: "d2-2", sets: 3, exercises: [{ name: "Dips" }, { name: "Shoulder press" }] },
+		{ id: "d2-3", sets: 3, exercises: [{ name: "Pull-ups" }, { name: "Bicep curls" }] },
+		{ id: "d2-4", sets: 3, exercises: [{ name: "Preacher curls" }, { name: "Barbell row" }] },
+		{ id: "d2-5", sets: 3, exercises: [{ name: "Dumbbell lateral raise" }, { name: "Seated calf raise" }] },
+		{ id: "d2-6", sets: 3, exercises: [{ name: "Leg press" }, { name: "Heel raise" }] },
+		{ id: "d2-7", sets: 3, exercises: [{ name: "Back extension" }, { name: "Ab leg raise" }] },
+		{
+			id: "d2-8",
+			sets: 3,
+			exercises: [{ name: "Tricep pushdown" }, { name: "Dead hang", target: { range: "30–45", unit: "seconds" } }],
+		},
+	],
+	[
+		{ id: "d3-1", sets: 3, exercises: [{ name: "Pull-ups" }, { name: "Bicep curls" }, { name: "Back squat" }] },
+		{ id: "d3-2", sets: 3, exercises: [{ name: "Lunges" }, { name: "Lateral dumbbell raise" }] },
+		{ id: "d3-3", sets: 3, exercises: [{ name: "Preacher curls" }, { name: "Barbell row" }] },
+		{ id: "d3-4", sets: 3, exercises: [{ name: "Close-grip row" }] },
+		{ id: "d3-5", sets: 3, exercises: [{ name: "Dips" }] },
+		{ id: "d3-6", sets: 3, exercises: [{ name: "Face pull" }, { name: "Tricep pushdown" }] },
+		{ id: "d3-7", sets: 3, exercises: [{ name: "Back extension" }, { name: "Leg raise" }] },
+		{ id: "d3-8", sets: 3, exercises: [{ name: "Crunches" }, { name: "Heel raise" }] },
+	],
+	[
+		{
+			id: "d4-1",
+			sets: 3,
+			exercises: [
+				{ name: "Behind-the-back cable curl" },
+				{ name: "Overhead tricep extension" },
+				{ name: "Reverse-grip tricep pushback" },
+			],
+		},
+		{ id: "d4-2", sets: 3, exercises: [{ name: "Preacher curls" }, { name: "Dumbbell lateral raise" }] },
+		{ id: "d4-3", sets: 3, exercises: [{ name: "Tricep pushdown" }, { name: "Cable curl" }] },
+		{ id: "d4-4", sets: 3, exercises: [{ name: "Close-grip row" }] },
+		{ id: "d4-5", sets: 3, exercises: [{ name: "Dips" }, { name: "Heel raise" }] },
+		{ id: "d4-6", sets: 3, exercises: [{ name: "Barbell row" }, { name: "Shrugs" }] },
+		{ id: "d4-7", sets: 3, exercises: [{ name: "Shoulder press" }] },
+		{ id: "d4-8", sets: 3, exercises: [{ name: "Crunches" }, { name: "Leg raise" }] },
+	],
 ];
 
 export function weekTotals(view: View) {
@@ -73,17 +117,13 @@ export function weekTotals(view: View) {
 	});
 }
 
-function intensity(total: number) {
-	if (total <= 0) return 0;
-	if (total <= 2) return 1;
-	if (total <= 4) return 2;
-	if (total <= 6) return 3;
-	if (total <= 8) return 4;
-	return 5;
-}
-
 export function bodyMapData(rows: { group: Group; total: number }[]): IExerciseData[] {
+	const most = Math.max(0, ...rows.map((row) => row.total));
 	return rows
-		.filter((row) => intensity(row.total) > 0)
-		.map((row) => ({ name: row.group, muscles: bodyMap[row.group], frequency: intensity(row.total) }));
+		.filter((row) => row.total > 0)
+		.map((row) => ({
+			name: row.group,
+			muscles: bodyMap[row.group],
+			frequency: Math.ceil((row.total * 5) / most),
+		}));
 }

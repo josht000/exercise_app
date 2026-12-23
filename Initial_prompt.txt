@@ -1,0 +1,18 @@
+Example excel file:
+"C:\Users\jtham\Documents\onedrive\Documents\full body workouts.xlsx"
+
+Need you to start planning out an electrobun app that uses the exercise database
+https://v2.exercisedb.dev/docs#tag/liveness/GET/api/v1/liveness
+key in .env
+EXERCISE_DB_KEY
+GATEWAY_URL
+
+Want to exercise 4 or 5 days per week (configurable). Need to be able to select an exercise through a search bar from the database and add it as a workout.
+Show to image and GIF so user can be sure that the text matches the workout. 
+I'll be doing supersets with 2 or 3 exercises. Will be doing 8-9 groups of these supersets. I need to count how many times each muscle
+group is hit each week. 
+
+Needs to be in Typescript, react and built with bun.
+This will be desktop windows app and eventaully an android app. 
+
+Devin created this plan file: C:\Users\jtham\.devin\plans\plan-4e68bbf22b4c0290.md
